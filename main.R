@@ -59,13 +59,83 @@ view_exported_csv <- function() {
   }
 }
 
+get_valid_text <- function(prompt_msg) {
+  while (TRUE) {
+    val <- trimws(readline(prompt = prompt_msg))
+    if (nzchar(val)) {
+      return(val)
+    }
+    cat("Input cannot be empty. Please try again.\n")
+  }
+}
+
+get_valid_year <- function(prompt_msg) {
+  while (TRUE) {
+    raw_val <- trimws(readline(prompt = prompt_msg))
+    num_val <- suppressWarnings(as.numeric(raw_val))
+    if (!is.na(num_val) && num_val %% 1 == 0 && num_val >= 1 && num_val <= 5) {
+      return(num_val)
+    }
+    cat("Invalid year level. Please enter a whole number from 1 to 5.\n")
+  }
+}
+
+get_valid_grade <- function(prompt_msg) {
+  while (TRUE) {
+    raw_val <- trimws(readline(prompt = prompt_msg))
+    num_val <- suppressWarnings(as.numeric(raw_val))
+    if (!is.na(num_val) && num_val >= 0 && num_val <= 100) {
+      return(num_val)
+    }
+    cat("Invalid input. Please enter a number between 0 and 100.\n")
+  }
+}
+
 add_student <- function(records) {
-  # put your codes or parts here or ewan, basta dito
+  while (TRUE) {
+    student_no <- get_valid_text("Enter Student No: ")
+    if (!(student_no %in% records$StudentNo)) {
+      break
+    }
+    cat("Student No already exists. Please enter a unique Student No.\n")
+  }
+
+  last_name <- get_valid_text("Enter Last Name: ")
+  first_name <- get_valid_text("Enter First Name: ")
+  program <- get_valid_text("Enter Program: ")
+  year_level <- get_valid_year("Enter Year Level (1-5): ")
+  midterm <- get_valid_grade("Enter Midterm Grade (0-100): ")
+  final <- get_valid_grade("Enter Final Grade (0-100): ")
+  attendance_rate <- get_valid_grade("Enter Attendance Rate (0-100): ")
+
+  final_average <- compute_final_average(midterm, final)
+  remarks <- get_remarks(final_average)
+
+  new_row <- data.frame(
+    StudentNo = student_no,
+    LastName = last_name,
+    FirstName = first_name,
+    Program = program,
+    YearLevel = year_level,
+    Midterm = midterm,
+    Final = final,
+    FinalAverage = final_average,
+    Remarks = remarks,
+    AttendanceRate = attendance_rate,
+    stringsAsFactors = FALSE
+  )
+
+  records <- rbind(records, new_row)
+  cat("Student record added successfully!\n")
   return(records)
 }
 
 view_all_students <- function(records) {
-  # put your codes or parts here or ewan, basta dito
+  if (nrow(records) == 0) {
+    cat("No student records found.\n")
+  } else {
+    print(records, row.names = FALSE)
+  }
 }
 
 search_filter_students <- function(records) {
