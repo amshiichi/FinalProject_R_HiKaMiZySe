@@ -2,3 +2,9 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Generated CSV data
+data/student_records.csv
+
+# Generated visualization outputs
+plots/*.png
