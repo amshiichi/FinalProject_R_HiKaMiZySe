@@ -14,8 +14,8 @@ programs   <- sample(c("BSIT", "BSCS", "BSIS"), n, replace = TRUE)
 attendance <- round(runif(n, 55, 100), 1)
 
 # grades loosely depend on attendance so the scatter plot shows a trend
-midterm    <- round(pmin(100, pmax(40, 30 + attendance * 0.5 + rnorm(n, 0, 8))), 2)
-final_exam <- round(pmin(100, pmax(40, 30 + attendance * 0.5 + rnorm(n, 0, 8))), 2)
+midterm    <- round(pmin(100, pmax(40, 38 + attendance * 0.48 + rnorm(n, 0, 7))), 2)
+final_exam <- round(pmin(100, pmax(40, 38 + attendance * 0.48 + rnorm(n, 0, 7))), 2)
 final_avg  <- round(midterm * 0.40 + final_exam * 0.60, 2)
 
 test_data <- data.frame(
